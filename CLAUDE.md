@@ -59,19 +59,21 @@ All pages share common elements:
 - Deferred script loading (`<script src="script.js" defer>`)
 
 ### Notable Page Features
-The notable page (`notable.html`) has special collapsible functionality:
-- Sections can be collapsed/expanded by clicking title
-- Items beyond first row are hidden with "more..." button
-- Responsive grid: 3 columns (desktop), 2 columns (tablet), 1 column (mobile)
-- Section item counts must be manually updated when adding/removing items
-- Comments in HTML remind to update counts: `<!-- UPDATE THIS COUNT when adding/removing items -->`
+The notable page (`notable.html`) shows a preview of each section:
+- Each section shows its first row; one button below it reads "Show all N" and, once open, "Show fewer" (which scrolls back to the section heading)
+- Section headings are plain headings, not controls
+- A row of jump links at the top (`<nav class="section-nav">`) is built by `script.js`, one per section with its item count
+- Counts are computed from the items; nothing is maintained by hand
+- Every section heading needs a unique `id` — the jump links and the button depend on it
+- Responsive grid: 3 columns (desktop), 2 columns (tablet), 1 column (mobile); "one row" follows the grid
+- Without JavaScript every item is shown and there are no jump links
 
 ### JavaScript Architecture
 `script.js` contains four main systems:
 0. **Copyright year**: sets every `.copyright-year` to the current year
 1. **Theme Management**: Cookie-based theme persistence and toggle
 2. **Dropdown System**: Generic dropdown with auto-direction (dropup/dropdown based on viewport space)
-3. **Collapsible Sections**: Notable page-specific functionality (checks `document.title.includes('Notable')`)
+3. **Notable sections**: first-row preview, "Show all N" button, and jump links (runs only where a `.section-nav` exists)
 
 ## Writing Guidelines
 
@@ -103,10 +105,8 @@ When working on content in `/drafts/`, follow the comprehensive style guide at `
 ## Content Management
 
 ### Adding Items to Notable Page
-When adding items to sections in `notable.html`:
-1. Add the new item HTML within the appropriate `<section class="notable-section">`
-2. Update the count in `<span class="section-title-count">X</span>` for that section
-3. HTML comments remind you: `<!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->`
+Add the item HTML inside the right `<section class="notable-section">`. Counts update on
+their own. A new section needs an `<h2 class="section-title" id="...">` with a unique id.
 
 ### Item Structure
 Notable items follow this pattern:

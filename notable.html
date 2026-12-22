@@ -30,17 +30,13 @@
         <p class="notable-subtitle">Products, services, books, music, and tools worth noting</p>
       </header>
 
+      <!-- Filled by script.js: one link per section, with its item count -->
+      <nav class="section-nav" aria-label="Sections"></nav>
+
       <div class="notable-grid">
         <!-- Tools & Services Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Tools & Services</span>
-            </span>
-              <span class="section-title-count">10</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="tools-services">Tools &amp; Services</h2>
           <div class="section-content">
             <a href="https://dakboard.com/site" class="notable-item" target="_blank" rel="noopener">
               <div class="item-content">
@@ -107,15 +103,8 @@
         </section>
 
         <!-- Products Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Products</span>
-            </span>
-            <span class="section-title-count">7</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="products">Products</h2>
           <div class="section-content">
             <a href="https://apple.com/macbook-pro" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">MacBook Pro</h3>
@@ -162,15 +151,8 @@
         </section>
 
         <!-- Fiction Books Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Fiction Books</span>
-            </span>
-            <span class="section-title-count">9</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="fiction-books">Fiction Books</h2>
           <div class="section-content">
             <a href="https://www.amazon.com/gp/product/B002XHNMW6" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">A Christmas Carol</h3>
@@ -235,15 +217,8 @@
         </section>
 
         <!-- Nonfiction Books Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Nonfiction Books</span>
-            </span>
-            <span class="section-title-count">48</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="nonfiction-books">Nonfiction Books</h2>
           <div class="section-content">
             <a href="https://www.amazon.com/House-Hidden-Meanings-Memoir/dp/0063263904" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">The House of Hidden Meanings: A Memoir</h3>
@@ -576,15 +551,8 @@
         </section>
 
         <!-- Book Series Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Book Series</span>
-            </span>
-            <span class="section-title-count">8</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="book-series">Book Series</h2>
           <div class="section-content">
             <a href="https://www.amazon.com/gp/product/B00XRW501W" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">The Belgariad</h3>
@@ -641,15 +609,8 @@
         </section>
 
         <!-- Authors Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Authors</span>
-            </span>
-            <span class="section-title-count">4</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="authors">Authors</h2>
           <div class="section-content">
             <a href="https://www.goodreads.com/series/list/8732.David_Eddings.html" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">David & Leigh Eddings</h3>
@@ -678,15 +639,8 @@
         </section>
 
         <!-- Organizations Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Organizations</span>
-            </span>
-            <span class="section-title-count">5</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="organizations">Organizations</h2>
           <div class="section-content">
             <a href="https://www.eff.org/" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">Electronic Frontier Foundation</h3>
@@ -721,15 +675,8 @@
         </section>
 
         <!-- Music & Media Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Music & Media</span>
-            </span>
-            <span class="section-title-count">2</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="music-media">Music &amp; Media</h2>
           <div class="section-content">
             <a href="https://spotify.com" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">Spotify</h3>
@@ -754,15 +701,8 @@
         </section>
 
         <!-- Music Albums Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Music Albums</span>
-            </span>
-            <span class="section-title-count">60</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="music-albums">Music Albums</h2>
           <div class="section-content">
             <a href="#" class="notable-item">
               <div class="item-logo"><img src="images/albums/everclear-sparkle-and-fade.jpg" alt="Sparkle and Fade cover" loading="lazy" onerror="this.parentElement.style.display='none'"></div><div class="item-content">
@@ -1187,15 +1127,8 @@
         </section>
 
         <!-- Music Artists Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Music Artists</span>
-            </span>
-            <span class="section-title-count">5</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="music-artists">Music Artists</h2>
           <div class="section-content">
             <a href="#" class="notable-item">
               <div class="item-logo"><img src="images/artists/chris-stapleton.jpg" alt="Chris Stapleton photo" loading="lazy" onerror="this.parentElement.style.display='none'"></div><div class="item-content">
@@ -1230,15 +1163,8 @@
         </section>
 
         <!-- Games Section -->
-        <!-- IMPORTANT: When adding/removing items, update the count in section-title-count below -->
         <section class="notable-section">
-          <h2 class="section-title">
-            <span class="section-title-text">
-              <span class="section-title-toggle">▼</span>
-              <span>Games</span>
-            </span>
-            <span class="section-title-count">3</span><!-- UPDATE THIS COUNT when adding/removing items -->
-          </h2>
+          <h2 class="section-title" id="games">Games</h2>
           <div class="section-content">
             <a href="https://blockdoku.523.life" class="notable-item" target="_blank" rel="noopener"><div class="item-content">
                 <h3 class="item-title">Blockdoku</h3>
