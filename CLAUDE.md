@@ -56,6 +56,7 @@ All pages share common elements:
 - Container with breadcrumb navigation (except homepage)
 - Footer with back link and copyright (the year is a `<span class="copyright-year">` that `script.js` sets from the clock; the year in the HTML is the no-JS fallback)
 - A `<head>` block of description, Open Graph, canonical, and favicon tags — copy it when adding a page
+- The link-preview image is `images/og-card.png` (1200x630, text only); every page points at it by absolute URL
 - Deferred script loading (`<script src="script.js" defer>`)
 
 ### Notable Page Features
