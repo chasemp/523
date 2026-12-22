@@ -97,60 +97,48 @@ body[data-theme="dark"] {
   border-bottom: 1px solid var(--border);
 }
 
-/* Collapsible section title styles (only for notable page with collapsible structure) */
-.section-title:has(.section-title-text) {
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  cursor: pointer;
-  user-select: none;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  transition: all 0.2s ease;
-  background: var(--card-bg);
-  margin: 0;
-  padding-bottom: 1rem;
-  border-bottom: none;
+/* Jump links to each section (notable page; filled by script.js) */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
 }
 
-.section-title:has(.section-title-text):hover {
+.section-nav:empty {
+  display: none;
+}
+
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--card-bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.section-nav a:hover,
+.section-nav a:focus-visible {
   border-color: var(--accent);
 }
 
-.section-title-text {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  grid-column: 2;
-}
-
-.section-title-count {
-  grid-column: 3;
-  justify-self: end;
-}
-
-.section-title-toggle {
-  font-size: 0.9rem;
-  transition: transform 0.2s ease;
+.section-nav-count {
   color: var(--muted);
+  font-size: 0.8rem;
 }
 
-.notable-section.collapsed .section-title-toggle {
-  transform: rotate(-90deg);
-}
-
-.section-title-count {
-  background: var(--accent);
-  color: #fff;
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  min-width: 2rem;
-  text-align: center;
+/* A jump link or "Show fewer" lands the heading clear of the viewport edge */
+.section-title[id] {
+  scroll-margin-top: 1rem;
 }
 
 .section-content {
@@ -161,23 +149,9 @@ body[data-theme="dark"] {
   align-items: stretch;
   grid-auto-rows: 1fr;
   margin-top: 1rem;
-  max-height: 20000px;
-  overflow: hidden;
-  transition: max-height 0.3s ease, opacity 0.3s ease, margin-top 0.3s ease;
-  opacity: 1;
 }
 
-.notable-section.collapsed .section-content {
-  max-height: 0;
-  margin-top: 0;
-  opacity: 0;
-}
-
-.notable-section.collapsed .section-more-button {
-  display: none;
-}
-
-/* Hide items beyond first row by default */
+/* Items past the first row stay hidden until the section is expanded */
 .notable-item.hidden-row {
   display: none;
 }
@@ -200,7 +174,8 @@ body[data-theme="dark"] {
   background: var(--card-bg);
   border: 1px solid var(--border);
   color: var(--text);
-  padding: 0.35rem 0;
+  padding: 0;
+  min-height: 44px;
   border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 500;

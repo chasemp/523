@@ -1,4 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Footer copyright year follows the calendar; the year in the HTML is the no-JS fallback
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('.copyright-year').forEach((el) => {
+    el.textContent = currentYear;
+  });
+
   // Theme toggle functionality with cross-domain cookie support
   const themeToggle = document.getElementById('theme-toggle');
   const body = document.body;
@@ -184,91 +190,78 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', recomputeOpenDropdown);
   window.addEventListener('scroll', recomputeOpenDropdown, { passive: true });
 
-  // Collapsible sections for notable page ONLY (not projects page)
-  // Check if we're on the notable page by looking at the page title
-  if (document.title.includes('Notable')) {
-    const sections = document.querySelectorAll('.notable-section');
-    
-    // Function to get items per row based on screen size
-    function getItemsPerRow() {
-      if (window.innerWidth >= 1200) return 3; // Desktop: 3 columns
-      if (window.innerWidth >= 768) return 2; // Tablet: 2 columns
-      return 1; // Mobile: 1 column
-    }
-    
-    // Function to setup section with "more" button
-    function setupSection(section) {
-      const sectionContent = section.querySelector('.section-content');
-      if (!sectionContent) return;
-      
-      const items = sectionContent.querySelectorAll('.notable-item');
-      if (items.length === 0) return;
-      
-      // Remove existing more button if any
-      const existingButton = section.querySelector('.section-more-button');
-      if (existingButton) {
-        existingButton.remove();
-      }
-      
-      // Remove hidden-row class from all items
-      items.forEach(item => item.classList.remove('hidden-row'));
-      
-      // Calculate items per row
-      const itemsPerRow = getItemsPerRow();
-      
-      // If there are more items than one row, hide the rest
-      if (items.length > itemsPerRow) {
-        items.forEach((item, index) => {
-          if (index >= itemsPerRow) {
-            item.classList.add('hidden-row');
-          }
-        });
-        
-        // Create and add "more" button after the section-content
-        const moreButtonContainer = document.createElement('div');
-        moreButtonContainer.className = 'section-more-button';
-        const moreButton = document.createElement('button');
-        moreButton.textContent = 'more...';
-        moreButton.setAttribute('aria-label', 'Show more items');
-        
-        moreButton.addEventListener('click', () => {
-          const isExpanded = section.classList.contains('expanded');
-          if (isExpanded) {
-            section.classList.remove('expanded');
-            moreButton.textContent = 'more...';
-          } else {
-            section.classList.add('expanded');
-            moreButton.textContent = '...less';
-          }
-        });
-        
-        moreButtonContainer.appendChild(moreButton);
-        sectionContent.insertAdjacentElement('afterend', moreButtonContainer);
-      }
-    }
-    
-    sections.forEach(section => {
-      const title = section.querySelector('.section-title');
-      if (!title) return;
+  // Notable page sections: each shows its first row, with one button to show the rest.
+  // Scoped by the jump-link nav, which only the notable page has.
+  const sectionNav = document.querySelector('.section-nav');
+  if (sectionNav) {
+    const sections = Array.from(document.querySelectorAll('.notable-section'));
 
-      // Add collapse/expand functionality for section title
-      title.addEventListener('click', () => {
-        section.classList.toggle('collapsed');
+    // One row is however many columns the grid lays out at this width
+    const itemsPerRow = (sectionContent) =>
+      getComputedStyle(sectionContent).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+
+    const setupSection = (section) => {
+      const sectionContent = section.querySelector('.section-content');
+      const heading = section.querySelector('.section-title');
+      if (!sectionContent || !heading) return;
+
+      const items = Array.from(sectionContent.querySelectorAll('.notable-item'));
+      const existing = section.querySelector('.section-more-button');
+      if (existing) existing.remove();
+
+      const perRow = itemsPerRow(sectionContent);
+      items.forEach((item, index) => item.classList.toggle('hidden-row', index >= perRow));
+
+      if (items.length <= perRow) {
+        section.classList.remove('expanded');
+        return;
+      }
+
+      const container = document.createElement('div');
+      container.className = 'section-more-button';
+      const button = document.createElement('button');
+      button.type = 'button';
+      if (!sectionContent.id) sectionContent.id = `${heading.id}-items`;
+      button.setAttribute('aria-controls', sectionContent.id);
+
+      // Reads the section's state, so a rebuild on resize keeps an expanded section expanded
+      const render = () => {
+        const expanded = section.classList.contains('expanded');
+        button.textContent = expanded ? 'Show fewer' : `Show all ${items.length}`;
+        button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      };
+
+      button.addEventListener('click', () => {
+        const expanded = section.classList.toggle('expanded');
+        render();
+        // Closing a long section would otherwise leave the reader far below it
+        if (!expanded) heading.scrollIntoView({ block: 'start' });
       });
 
-      // Initialize section - show first row with more button
-      setupSection(section);
+      render();
+      container.appendChild(button);
+      sectionContent.insertAdjacentElement('afterend', container);
+    };
+
+    sections.forEach((section) => {
+      const heading = section.querySelector('.section-title');
+      if (!heading || !heading.id) return;
+      const link = document.createElement('a');
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent.trim();
+      const count = document.createElement('span');
+      count.className = 'section-nav-count';
+      count.textContent = String(section.querySelectorAll('.notable-item').length);
+      link.appendChild(count);
+      sectionNav.appendChild(link);
     });
-    
-    // Recalculate on window resize
+
+    sections.forEach(setupSection);
+
     let resizeTimeout;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        sections.forEach(section => {
-          setupSection(section);
-        });
-      }, 250);
+      resizeTimeout = setTimeout(() => sections.forEach(setupSection), 250);
     });
   }
 });
