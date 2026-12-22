@@ -1,4 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Footer copyright year follows the calendar; the year in the HTML is the no-JS fallback
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('.copyright-year').forEach((el) => {
+    el.textContent = currentYear;
+  });
+
   // Theme toggle functionality with cross-domain cookie support
   const themeToggle = document.getElementById('theme-toggle');
   const body = document.body;

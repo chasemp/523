@@ -8,10 +8,10 @@ This is a personal website (523.life) built as a static site with vanilla HTML, 
 
 ## Repository Structure
 
-- **Root HTML files**: `index.html`, `about.html`, `notable.html`, `projects.html`
+- **Root HTML files**: `index.html`, `about.html`, `values.html`, `notable.html`, `projects.html`
 - **Styles**: `style.css` (global), `notable.css` (for notable/about/projects pages)
 - **JavaScript**: `script.js` (theme toggle, dropdown functionality, collapsible sections)
-- **Images**: `/images/` directory
+- **Images**: `/images/` directory (`/images/icons/` holds the favicon and local copies of third-party icons)
 - **Drafts**: `/drafts/` directory containing blog posts and essays
   - `/drafts/blog/` - Blog post drafts
   - `/drafts/essay/` - Long-form essay drafts
@@ -54,7 +54,8 @@ This is a GitHub Pages site. Changes to the `main` branch automatically deploy t
 All pages share common elements:
 - Theme toggle button (`#theme-toggle`)
 - Container with breadcrumb navigation (except homepage)
-- Footer with back link and copyright
+- Footer with back link and copyright (the year is a `<span class="copyright-year">` that `script.js` sets from the clock; the year in the HTML is the no-JS fallback)
+- A `<head>` block of description, Open Graph, canonical, and favicon tags — copy it when adding a page
 - Deferred script loading (`<script src="script.js" defer>`)
 
 ### Notable Page Features
@@ -66,7 +67,8 @@ The notable page (`notable.html`) has special collapsible functionality:
 - Comments in HTML remind to update counts: `<!-- UPDATE THIS COUNT when adding/removing items -->`
 
 ### JavaScript Architecture
-`script.js` contains three main systems:
+`script.js` contains four main systems:
+0. **Copyright year**: sets every `.copyright-year` to the current year
 1. **Theme Management**: Cookie-based theme persistence and toggle
 2. **Dropdown System**: Generic dropdown with auto-direction (dropup/dropdown based on viewport space)
 3. **Collapsible Sections**: Notable page-specific functionality (checks `document.title.includes('Notable')`)
@@ -137,12 +139,16 @@ Or for items with logos/actions (projects):
 
 ## External Projects Referenced
 
-The site links to several related projects on subdomains:
-- **timeline.523.life**: Timeline of life events
-- **rainflow.523.life**: Ambient audio web app
-- **blockdoku.523.life**: Progressive Web App puzzle game
-- **mealplanner.523.life**: Meal planning tool
-- **zNotch**: macOS utility (github.com/chasemp/znotch)
+`projects.html` is the list of record, in three sections: Apps, Games, CLI Tools. Card
+logos load from each project's own site; before adding one, confirm the icon URL returns
+200 (a missing icon renders as an empty box). MealPlanner's logo is a local downscaled
+copy because the hosted originals are over 500 KB.
+
+- **Apps**: arecipe.app, forage.fyi, rainflow.523.life, mealplanner.523.life,
+  morty.523.life, giffer.523.life (Pipkin), fodder.523.life
+- **Games**: fun.croft.ing, mate.523.life, blockdoku.523.life, cannonpop.523.life
+- **CLI Tools**: fin-cli, mdsync (GitHub)
+- **Elsewhere on the site**: timeline.523.life (homepage button), zNotch (notable page)
 
 ## Design Philosophy
 
