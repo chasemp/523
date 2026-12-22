@@ -141,9 +141,16 @@ Or for items with logos/actions (projects):
 ## External Projects Referenced
 
 `projects.html` is the list of record, in three sections: Apps, Games, CLI Tools. Card
-logos load from each project's own site; before adding one, confirm the icon URL returns
-200 (a missing icon renders as an empty box). MealPlanner's logo is a local downscaled
-copy because the hosted originals are over 500 KB.
+logos are local copies in `images/projects/`, 240px WebP (2x the 120px they are drawn
+at). The projects' own icons run to 1.8 MB each, so do not hotlink one; download it,
+`cwebp -q 82 -resize 240 0 <src> -o images/projects/<name>.webp`, and point the card at
+that. A local copy goes stale if the project changes its logo.
+
+### Image sizes
+No image on the site should be much larger than twice the size it is drawn at. Album and
+artist art is drawn at 120px and kept at 240px or smaller: `fetch_music_images.py` can
+download 600px covers, so resize new ones (`magick <f> -resize 240x240 -strip -quality 82 <f>`)
+— it skips any file that already exists, so resized covers are not fetched again.
 
 - **Apps**: arecipe.app, forage.fyi, rainflow.523.life, mealplanner.523.life,
   morty.523.life, giffer.523.life (Pipkin), fodder.523.life
